@@ -1,0 +1,53 @@
+# DDP Training Configuration for Chandra OCR
+
+# Model
+model:
+  name: "datalab-to/chandra"
+  trust_remote_code: true
+
+# Training
+training:
+  num_train_epochs: 1
+  max_steps: 60
+  per_device_train_batch_size: 1      # Keep at 1 (minimum)
+  gradient_accumulation_steps: 32     # Doubled to maintain effective batch size with less GPU memory
+  learning_rate: 2e-5
+  weight_decay: 0.01
+  lr_scheduler_type: "cosine"
+  warmup_steps: 10
+  max_grad_norm: 0.3
+  seed: 3407
+
+# LoRA
+lora:
+  r: 32
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+
+# Dataset
+dataset:
+  name: "unsloth/LaTeX_OCR"
+  split: "train"
+  num_samples: 300            # Smaller to reduce memory during training
+  max_image_size: 512
+  max_seq_length: 1024
+
+# Output
+output:
+  output_dir: "/workspace/outputs"
+  save_strategy: "steps"
+  save_steps: 50
+  save_total_limit: 2
+  logging_steps: 10
+
+# Quantization
+quantization:
+  load_in_4bit: true
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "float16"

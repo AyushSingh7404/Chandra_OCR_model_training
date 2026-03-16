@@ -1,0 +1,8 @@
+compute_environment: LOCAL_MACHINE
+distributed_type: DEEPSPEED
+machine_rank: 0
+num_machines: 1
+num_processes: 2
+use_cpu: false
+deepspeed_config:
+  deepspeed_config_file: deepspeed_config.json
